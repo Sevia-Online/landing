@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Sevia — Envelope budgeting that gives every dollar a job. Join the waitlist for a smarter way to manage your money." />
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta property="og:title" content="Sevia — Give Every Dollar a Job" />
+  <meta property="og:description" content="Envelope budgeting that gives every dollar a job. Join the waitlist." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+  <title>Sevia — Give Every Dollar a Job</title>
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ── Design Tokens ── */
+    :root {
+      --primary: oklch(0.373 0.175 264.1);
+      --primary-light: oklch(0.55 0.18 264.1);
+      --primary-glow: oklch(0.55 0.18 264.1 / 0.3);
+      --bg: oklch(0.16 0.01 264);
+      --bg-lighter: oklch(0.20 0.015 264);
+      --surface: oklch(0.22 0.02 264 / 0.4);
+      --surface-border: oklch(0.35 0.03 264 / 0.3);
+      --text: oklch(0.95 0 0);
+      --text-muted: oklch(0.65 0 0);
+      --text-dim: oklch(0.45 0 0);
+      --positive: oklch(0.745 0.158 151.563);
+      --warning: oklch(0.768 0.189 70.08);
+      --negative: oklch(0.626 0.206 29.068);
+      --radius: 1rem;
+      --radius-sm: 0.5rem;
+    }
+
+    /* ── Base ── */
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--primary-light); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Background Mesh ── */
+    .bg-mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 600px; height: 600px;
+      background: oklch(0.35 0.18 280);
+      top: -10%; left: -10%;
+      animation: float-1 25s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 500px; height: 500px;
+      background: oklch(0.30 0.16 250);
+      top: 40%; right: -15%;
+      animation: float-2 20s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 450px; height: 450px;
+      background: oklch(0.28 0.14 300);
+      bottom: -10%; left: 30%;
+      animation: float-3 30s ease-in-out infinite;
+    }
+
+    @keyframes float-1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(80px, 60px) scale(1.1); }
+      66% { transform: translate(-40px, 100px) scale(0.95); }
+    }
+
+    @keyframes float-2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(-60px, -80px) scale(1.05); }
+      66% { transform: translate(40px, 40px) scale(0.9); }
+    }
+
+    @keyframes float-3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(60px, -40px) scale(1.08); }
+      66% { transform: translate(-80px, 20px) scale(0.95); }
+    }
+
+    /* ── Grain Overlay ── */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 256px 256px;
+    }
+
+    /* ── Glass ── */
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--surface-border);
+      border-radius: var(--radius);
+    }
+
+    @supports not (backdrop-filter: blur(20px)) {
+      .glass {
+        background: oklch(0.22 0.02 264 / 0.85);
+      }
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 5rem 0;
+    }
+
+    /* ── Nav ── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      padding: 1rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.25rem;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: white;
+    }
+
+    .nav-title {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: white;
+      box-shadow: 0 4px 20px var(--primary-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--primary-glow);
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 0.5rem 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    /* ── Section Headers ── */
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary-light);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      line-height: 1.7;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 6rem;
+      padding-bottom: 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      border: 1px solid oklch(0.55 0.18 264.1 / 0.3);
+      background: oklch(0.55 0.18 264.1 / 0.08);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      background: var(--positive);
+      border-radius: 50%;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.25rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--text) 0%, var(--primary-light) 50%, oklch(0.70 0.15 300) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-description {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 440px;
+    }
+
+    .input-group input {
+      flex: 1;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--surface-border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .input-group input::placeholder {
+      color: var(--text-dim);
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      margin-top: 0.75rem;
+    }
+
+    .hero-social-proof {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+
+    .avatar-stack {
+      display: flex;
+    }
+
+    .avatar-stack span {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      margin-left: -8px;
+    }
+
+    .avatar-stack span:first-child { margin-left: 0; }
+    .avatar-stack .a1 { background: oklch(0.45 0.15 264); }
+    .avatar-stack .a2 { background: oklch(0.40 0.13 300); }
+    .avatar-stack .a3 { background: oklch(0.42 0.12 200); }
+
+    .social-proof-text {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .social-proof-text strong {
+      color: var(--text);
+    }
+
+    /* ── Dashboard Mockup ── */
+    .mockup-wrapper {
+      perspective: 1200px;
+    }
+
+    .mockup-wrapper.tilted .mockup {
+      transform: rotateY(-8deg) rotateX(4deg);
+    }
+
+    .mockup {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid oklch(0.30 0.02 264 / 0.6);
+      box-shadow: 0 40px 80px oklch(0 0 0 / 0.4), 0 0 60px oklch(0.373 0.175 264.1 / 0.08);
+      background: oklch(0.13 0.01 264);
+      transition: transform 0.4s ease;
+      transform-style: preserve-3d;
+    }
+
+    /* Window Chrome */
+    .mockup-chrome {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      background: oklch(0.18 0.01 264);
+      border-bottom: 1px solid oklch(0.25 0.02 264 / 0.5);
+    }
+
+    .chrome-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .chrome-dots span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: oklch(0.60 0.20 25); }
+    .dot-yellow { background: oklch(0.80 0.18 85); }
+    .dot-green { background: oklch(0.70 0.18 150); }
+
+    .chrome-url {
+      flex: 1;
+      margin-left: 0.5rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      background: oklch(0.14 0.01 264);
+      font-size: 0.7rem;
+      color: var(--text-dim);
+    }
+
+    /* Mockup Layout */
+    .mockup-body {
+      display: flex;
+      min-height: 320px;
+    }
+
+    /* Sidebar */
+    .mockup-sidebar {
+      width: 180px;
+      background: oklch(0.15 0.01 264);
+      border-right: 1px solid oklch(0.25 0.02 264 / 0.5);
+      padding: 1rem 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      padding: 0 0.25rem;
+    }
+
+    .sidebar-logo-icon {
+      width: 24px; height: 24px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: white;
+    }
+
+    .sidebar-logo-text {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-item.active {
+      background: oklch(0.55 0.18 264.1 / 0.15);
+      color: var(--primary-light);
+    }
+
+    .sidebar-item svg {
+      width: 14px; height: 14px;
+      opacity: 0.7;
+    }
+
+    .sidebar-item.active svg {
+      opacity: 1;
+    }
+
+    /* Main Content */
+    .mockup-main {
+      flex: 1;
+      padding: 1.25rem;
+      overflow: hidden;
+    }
+
+    .mockup-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .mockup-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .mockup-month {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      background: oklch(0.20 0.015 264);
+      color: var(--text-muted);
+      border: 1px solid oklch(0.30 0.02 264 / 0.4);
+    }
+
+    /* Budget Table */
+    .budget-table {
+      width: 100%;
+      font-size: 0.7rem;
+    }
+
+    .budget-category {
+      margin-bottom: 0.75rem;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 0.5rem;
+      background: oklch(0.18 0.01 264);
+      border-radius: 6px;
+      margin-bottom: 2px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    .category-header .cat-name { flex: 1; }
+    .category-header .cat-amount { width: 70px; text-align: right; color: var(--text-muted); font-weight: 400; }
+
+    .envelope-row {
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 0.5rem 0.4rem 1.25rem;
+      border-bottom: 1px solid oklch(0.20 0.015 264 / 0.6);
+    }
+
+    .env-name { flex: 1; color: var(--text-muted); font-size: 0.68rem; }
+    .env-assigned { width: 60px; text-align: right; color: var(--text-dim); font-size: 0.65rem; }
+    .env-spent { width: 60px; text-align: right; color: var(--text-dim); font-size: 0.65rem; }
+    .env-available { width: 65px; text-align: right; font-weight: 600; font-size: 0.68rem; }
+    .env-available.ok { color: var(--positive); }
+    .env-available.warn { color: var(--warning); }
+    .env-available.over { color: var(--negative); }
+
+    .env-bar {
+      width: 50px;
+      height: 4px;
+      background: oklch(0.20 0.015 264);
+      border-radius: 2px;
+      margin-left: 8px;
+      overflow: hidden;
+    }
+
+    .env-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.6s ease;
+    }
+
+    .env-bar-fill.green { background: var(--positive); }
+    .env-bar-fill.yellow { background: var(--warning); }
+    .env-bar-fill.red { background: var(--negative); }
+
+    /* Goal rows */
+    .goal-row {
+      display: flex;
+      align-items: center;
+      padding: 0.4rem 0.5rem 0.4rem 1.25rem;
+      border-bottom: 1px solid oklch(0.20 0.015 264 / 0.6);
+    }
+
+    .goal-icon {
+      width: 12px; height: 12px;
+      margin-right: 6px;
+      color: var(--primary-light);
+    }
+
+    .goal-name { flex: 1; color: var(--text-muted); font-size: 0.68rem; }
+    .goal-target { width: 60px; text-align: right; color: var(--text-dim); font-size: 0.65rem; }
+    .goal-saved { width: 65px; text-align: right; font-weight: 600; font-size: 0.68rem; color: var(--primary-light); }
+
+    .goal-bar {
+      width: 50px;
+      height: 4px;
+      background: oklch(0.20 0.015 264);
+      border-radius: 2px;
+      margin-left: 8px;
+      overflow: hidden;
+    }
+
+    .goal-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    }
+
+    /* ── Features ── */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .feature-card {
+      padding: 2rem;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px oklch(0 0 0 / 0.2);
+    }
+
+    .feature-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      background: oklch(0.55 0.18 264.1 / 0.12);
+      color: var(--primary-light);
+    }
+
+    .feature-icon svg {
+      width: 24px; height: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ── Steps ── */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .step-number {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .step-content h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .step-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .step-connector {
+      display: none;
+    }
+
+    /* ── Preview Section ── */
+    .preview-section {
+      background: oklch(0.13 0.008 264);
+      border-top: 1px solid oklch(0.22 0.02 264 / 0.5);
+      border-bottom: 1px solid oklch(0.22 0.02 264 / 0.5);
+    }
+
+    .preview-mockup {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ── CTA Section ── */
+    .cta-section {
+      text-align: center;
+    }
+
+    .cta-card {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+
+    .cta-card h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 400px;
+      margin: 0 auto 0.75rem;
+    }
+
+    .cta-form input {
+      flex: 1;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--surface-border);
+      background: oklch(0.16 0.01 264 / 0.6);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-form input::placeholder { color: var(--text-dim); }
+
+    .cta-form input:focus {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .cta-note {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Footer ── */
+    .footer {
+      border-top: 1px solid oklch(0.22 0.02 264 / 0.5);
+      padding: 2.5rem 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .footer-logo {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.8rem;
+      color: white;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    /* ── Form States ── */
+    .form-status {
+      display: none;
+      font-size: 0.85rem;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+
+    .form-status.success {
+      display: block;
+      color: var(--positive);
+    }
+
+    .form-status.error {
+      display: block;
+      color: var(--negative);
+    }
+
+    .form-status.sending {
+      display: block;
+      color: var(--text-muted);
+    }
+
+    /* ── Reveal Animations ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      transition-delay: calc(var(--reveal-delay, 0) * 1ms);
+    }
+
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero stagger */
+    .hero-anim {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      transition-delay: calc(var(--delay, 0) * 1ms);
+    }
+
+    .hero-anim.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive ── */
+    @media (min-width: 480px) {
+      .features-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 479px) {
+      .input-group {
+        flex-direction: column;
+      }
+
+      .input-group .btn {
+        width: 100%;
+      }
+
+      .cta-form {
+        flex-direction: column;
+      }
+
+      .cta-form .btn {
+        width: 100%;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .features-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 768px) {
+      .steps {
+        flex-direction: row;
+        gap: 0;
+      }
+
+      .step {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        flex: 1;
+        padding: 1.5rem;
+      }
+
+      .step-connector {
+        display: block;
+        flex-shrink: 0;
+        align-self: center;
+        color: var(--text-dim);
+        margin-top: -1rem;
+      }
+
+      .step-connector svg {
+        width: 24px;
+        height: 24px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+
+      .mockup-sidebar {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .mockup-sidebar {
+        display: none;
+      }
+
+      .mockup-wrapper.tilted .mockup {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 639px) {
+      section {
+        padding: 3.5rem 0;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 5.5rem;
+        padding-bottom: 3rem;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .env-bar, .goal-bar {
+        display: none;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="wrapper">
+
+    <!-- Nav -->
+    <nav class="nav">
+      <div class="container">
+        <div class="nav-inner glass">
+          <a href="#" class="nav-brand">
+            <div class="nav-logo">S</div>
+            <span class="nav-title">Sevia</span>
+          </a>
+          <a href="#waitlist" class="btn btn-primary btn-sm">Join Waitlist</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-anim" style="--delay: 0">
+              <div class="hero-badge">
+                <span class="hero-badge-dot"></span>
+                Coming Soon
+              </div>
+            </div>
+            <h1 class="hero-anim" style="--delay: 100">
+              <span class="gradient-text">Give every dollar<br>a job.</span>
+            </h1>
+            <p class="hero-description hero-anim" style="--delay: 200">
+              Envelope budgeting that actually works. Track spending, hit savings goals, and take control of your money — all in one place.
+            </p>
+            <form class="input-group hero-anim" style="--delay: 300" name="Sevia Waitlist" data-waitlist>
+              <input type="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address" />
+              <button type="submit" class="btn btn-primary">Get Early Access</button>
+            </form>
+            <div class="form-status" data-form-status></div>
+            <p class="hero-note hero-anim" style="--delay: 350">Free during beta. No spam, ever.</p>
+            <div class="hero-social-proof hero-anim" style="--delay: 400">
+              <div class="avatar-stack">
+                <span class="a1">JM</span>
+                <span class="a2">AK</span>
+                <span class="a3">RL</span>
+              </div>
+              <span class="social-proof-text">Join <strong>others</strong> on the waitlist</span>
+            </div>
+          </div>
+
+          <!-- Dashboard Mockup (Hero — tilted) -->
+          <div class="hero-anim mockup-wrapper tilted" style="--delay: 500">
+            <div class="mockup">
+              <div class="mockup-chrome">
+                <div class="chrome-dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                </div>
+                <div class="chrome-url">app.sevia.io/budget</div>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-sidebar">
+                  <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">S</div>
+                    <span class="sidebar-logo-text">Sevia</span>
+                  </div>
+                  <div class="sidebar-nav">
+                    <div class="sidebar-item">
+                      <!-- Lucide: layout-dashboard -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                      Dashboard
+                    </div>
+                    <div class="sidebar-item active">
+                      <!-- Lucide: wallet -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                      Budget
+                    </div>
+                    <div class="sidebar-item">
+                      <!-- Lucide: arrow-left-right -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+                      Transactions
+                    </div>
+                    <div class="sidebar-item">
+                      <!-- Lucide: bar-chart-3 -->
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                      Reports
+                    </div>
+                  </div>
+                </div>
+                <div class="mockup-main">
+                  <div class="mockup-header">
+                    <span class="mockup-title">Budget</span>
+                    <span class="mockup-month">Mar 2026</span>
+                  </div>
+                  <div class="budget-table">
+                    <!-- Housing -->
+                    <div class="budget-category">
+                      <div class="category-header">
+                        <span class="cat-name">Housing</span>
+                        <span class="cat-amount">$1,850.00</span>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Rent</span>
+                        <span class="env-assigned">$1,400</span>
+                        <span class="env-spent">$1,400</span>
+                        <span class="env-available ok">$0.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 100%"></div></div>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Utilities</span>
+                        <span class="env-assigned">$250</span>
+                        <span class="env-spent">$187</span>
+                        <span class="env-available ok">$63.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 75%"></div></div>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Internet</span>
+                        <span class="env-assigned">$200</span>
+                        <span class="env-spent">$89</span>
+                        <span class="env-available ok">$111.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 45%"></div></div>
+                      </div>
+                    </div>
+                    <!-- Living -->
+                    <div class="budget-category">
+                      <div class="category-header">
+                        <span class="cat-name">Living</span>
+                        <span class="cat-amount">$920.00</span>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Groceries</span>
+                        <span class="env-assigned">$500</span>
+                        <span class="env-spent">$423</span>
+                        <span class="env-available ok">$77.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 85%"></div></div>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Dining Out</span>
+                        <span class="env-assigned">$200</span>
+                        <span class="env-spent">$218</span>
+                        <span class="env-available over">-$18.00</span>
+                        <div class="env-bar"><div class="env-bar-fill red" style="width: 100%"></div></div>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Transport</span>
+                        <span class="env-assigned">$220</span>
+                        <span class="env-spent">$156</span>
+                        <span class="env-available ok">$64.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 71%"></div></div>
+                      </div>
+                    </div>
+                    <!-- Savings -->
+                    <div class="budget-category">
+                      <div class="category-header">
+                        <span class="cat-name">Savings</span>
+                        <span class="cat-amount">$750.00</span>
+                      </div>
+                      <div class="goal-row">
+                        <svg class="goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <span class="goal-name">Emergency Fund</span>
+                        <span class="goal-target">$10,000</span>
+                        <span class="goal-saved">$7,250</span>
+                        <div class="goal-bar"><div class="goal-bar-fill" style="width: 72.5%"></div></div>
+                      </div>
+                      <div class="goal-row">
+                        <svg class="goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <span class="goal-name">Vacation</span>
+                        <span class="goal-target">$3,000</span>
+                        <span class="goal-saved">$1,200</span>
+                        <div class="goal-bar"><div class="goal-bar-fill" style="width: 40%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Features</span>
+          <h2 class="section-title">Everything you need to<br>master your money</h2>
+          <p class="section-subtitle">Powerful tools wrapped in a clean interface. Budget smarter, not harder.</p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card glass reveal" style="--reveal-delay: 0">
+            <div class="feature-icon">
+              <!-- Lucide: inbox -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+            </div>
+            <h3>Envelope Budgeting</h3>
+            <p>Assign every dollar to a purpose. When an envelope is empty, you're done spending in that category.</p>
+          </div>
+          <div class="feature-card glass reveal" style="--reveal-delay: 80">
+            <div class="feature-icon">
+              <!-- Lucide: link -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            </div>
+            <h3>Bank Sync</h3>
+            <p>Connect your accounts and import transactions automatically. Spend less time on data entry.</p>
+          </div>
+          <div class="feature-card glass reveal" style="--reveal-delay: 160">
+            <div class="feature-icon">
+              <!-- Lucide: target -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+            </div>
+            <h3>Savings Goals</h3>
+            <p>Set targets for what matters — vacations, emergencies, big purchases. Watch your progress grow.</p>
+          </div>
+          <div class="feature-card glass reveal" style="--reveal-delay: 240">
+            <div class="feature-icon">
+              <!-- Lucide: bar-chart-3 -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            </div>
+            <h3>Spending Reports</h3>
+            <p>See where your money goes with clear breakdowns by category, time period, and trend.</p>
+          </div>
+          <div class="feature-card glass reveal" style="--reveal-delay: 320">
+            <div class="feature-icon">
+              <!-- Lucide: layers -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22.54 12.43-1.42-.65-8.28 3.78a2 2 0 0 1-1.66 0l-8.29-3.78-1.42.65a1 1 0 0 0 0 1.84l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.85Z"/><path d="m22.54 16.43-1.42-.65-8.28 3.78a2 2 0 0 1-1.66 0l-8.29-3.78-1.42.65a1 1 0 0 0 0 1.84l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.85Z"/></svg>
+            </div>
+            <h3>Multi-Account</h3>
+            <p>Manage checking, savings, and credit cards in one view. One budget across all your accounts.</p>
+          </div>
+          <div class="feature-card glass reveal" style="--reveal-delay: 400">
+            <div class="feature-icon">
+              <!-- Lucide: shield -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            </div>
+            <h3>Privacy First</h3>
+            <p>Your financial data stays yours. Self-hostable, no ads, no selling data to third parties.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">How It Works</span>
+          <h2 class="section-title">Three steps to financial clarity</h2>
+          <p class="section-subtitle">Get started in minutes, not hours.</p>
+        </div>
+        <div class="steps">
+          <div class="step glass reveal" style="--reveal-delay: 0">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Connect your accounts</h3>
+              <p>Link your bank accounts or import transactions manually. Sevia supports both.</p>
+            </div>
+          </div>
+          <div class="step-connector reveal" style="--reveal-delay: 80">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+          <div class="step glass reveal" style="--reveal-delay: 160">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Create envelopes</h3>
+              <p>Organize your spending into categories like rent, groceries, and savings goals.</p>
+            </div>
+          </div>
+          <div class="step-connector reveal" style="--reveal-delay: 240">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </div>
+          <div class="step glass reveal" style="--reveal-delay: 320">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Assign every dollar</h3>
+              <p>Distribute your income across envelopes. When money comes in, give it a job immediately.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="preview-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Preview</span>
+          <h2 class="section-title">A budget view that makes sense</h2>
+          <p class="section-subtitle">See your entire financial picture at a glance. Categories, envelopes, and progress — all in one place.</p>
+        </div>
+        <div class="preview-mockup reveal" style="--reveal-delay: 100">
+          <div class="mockup-wrapper">
+            <div class="mockup">
+              <div class="mockup-chrome">
+                <div class="chrome-dots">
+                  <span class="dot-red"></span>
+                  <span class="dot-yellow"></span>
+                  <span class="dot-green"></span>
+                </div>
+                <div class="chrome-url">app.sevia.io/budget</div>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-sidebar">
+                  <div class="sidebar-logo">
+                    <div class="sidebar-logo-icon">S</div>
+                    <span class="sidebar-logo-text">Sevia</span>
+                  </div>
+                  <div class="sidebar-nav">
+                    <div class="sidebar-item">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                      Dashboard
+                    </div>
+                    <div class="sidebar-item active">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                      Budget
+                    </div>
+                    <div class="sidebar-item">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+                      Transactions
+                    </div>
+                    <div class="sidebar-item">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                      Reports
+                    </div>
+                  </div>
+                </div>
+                <div class="mockup-main">
+                  <div class="mockup-header">
+                    <span class="mockup-title">Budget</span>
+                    <span class="mockup-month">Mar 2026</span>
+                  </div>
+                  <div class="budget-table">
+                    <!-- Housing -->
+                    <div class="budget-category">
+                      <div class="category-header">
+                        <span class="cat-name">Housing</span>
+                        <span class="cat-amount">$1,850.00</span>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Rent</span>
+                        <span class="env-assigned">$1,400</span>
+                        <span class="env-spent">$1,400</span>
+                        <span class="env-available ok">$0.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 100%"></div></div>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Utilities</span>
+                        <span class="env-assigned">$250</span>
+                        <span class="env-spent">$187</span>
+                        <span class="env-available ok">$63.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 75%"></div></div>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Internet</span>
+                        <span class="env-assigned">$200</span>
+                        <span class="env-spent">$89</span>
+                        <span class="env-available ok">$111.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 45%"></div></div>
+                      </div>
+                    </div>
+                    <!-- Living -->
+                    <div class="budget-category">
+                      <div class="category-header">
+                        <span class="cat-name">Living</span>
+                        <span class="cat-amount">$920.00</span>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Groceries</span>
+                        <span class="env-assigned">$500</span>
+                        <span class="env-spent">$423</span>
+                        <span class="env-available ok">$77.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 85%"></div></div>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Dining Out</span>
+                        <span class="env-assigned">$200</span>
+                        <span class="env-spent">$218</span>
+                        <span class="env-available over">-$18.00</span>
+                        <div class="env-bar"><div class="env-bar-fill red" style="width: 100%"></div></div>
+                      </div>
+                      <div class="envelope-row">
+                        <span class="env-name">Transport</span>
+                        <span class="env-assigned">$220</span>
+                        <span class="env-spent">$156</span>
+                        <span class="env-available ok">$64.00</span>
+                        <div class="env-bar"><div class="env-bar-fill green" style="width: 71%"></div></div>
+                      </div>
+                    </div>
+                    <!-- Savings -->
+                    <div class="budget-category">
+                      <div class="category-header">
+                        <span class="cat-name">Savings</span>
+                        <span class="cat-amount">$750.00</span>
+                      </div>
+                      <div class="goal-row">
+                        <svg class="goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <span class="goal-name">Emergency Fund</span>
+                        <span class="goal-target">$10,000</span>
+                        <span class="goal-saved">$7,250</span>
+                        <div class="goal-bar"><div class="goal-bar-fill" style="width: 72.5%"></div></div>
+                      </div>
+                      <div class="goal-row">
+                        <svg class="goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <span class="goal-name">Vacation</span>
+                        <span class="goal-target">$3,000</span>
+                        <span class="goal-saved">$1,200</span>
+                        <div class="goal-bar"><div class="goal-bar-fill" style="width: 40%"></div></div>
+                      </div>
+                      <div class="goal-row">
+                        <svg class="goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                        <span class="goal-name">New Laptop</span>
+                        <span class="goal-target">$2,000</span>
+                        <span class="goal-saved">$1,750</span>
+                        <div class="goal-bar"><div class="goal-bar-fill" style="width: 87.5%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Waitlist CTA -->
+    <section id="waitlist" class="cta-section">
+      <div class="container">
+        <div class="cta-card glass reveal">
+          <h2>Ready to take control?</h2>
+          <p>Join the waitlist and be the first to try Sevia when we launch. Early access is free.</p>
+          <form class="cta-form" name="Sevia Waitlist" data-waitlist>
+            <input type="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address" />
+            <button type="submit" class="btn btn-primary">Join Waitlist</button>
+          </form>
+          <div class="form-status" data-form-status></div>
+          <p class="cta-note">No spam, unsubscribe anytime.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-inner">
+          <a href="#" class="footer-brand">
+            <div class="footer-logo">S</div>
+            <span style="font-weight: 700; font-size: 1rem;">Sevia</span>
+          </a>
+          <div class="footer-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <span class="footer-copy">&copy; 2026 Sevia. All rights reserved.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // ── Formspree Integration ──
+    // Replace YOUR_FORM_ID with your Formspree form ID after creating one at https://formspree.io
+    const FORMSPREE_URL = 'https://formspree.io/f/maqpywew';
+
+    document.querySelectorAll('[data-waitlist]').forEach(form => {
+      const status = form.nextElementSibling;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = form.querySelector('input[type="email"]').value;
+        const btn = form.querySelector('button[type="submit"]');
+        const originalText = btn.textContent;
+
+        status.className = 'form-status sending';
+        status.textContent = 'Sending...';
+        btn.disabled = true;
+
+        try {
+          const res = await fetch(FORMSPREE_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ email, _subject: 'New Sevia waitlist signup' })
+          });
+
+          if (res.ok) {
+            status.className = 'form-status success';
+            status.textContent = "You're in! We'll be in touch.";
+            form.reset();
+          } else {
+            throw new Error('Submit failed');
+          }
+        } catch {
+          status.className = 'form-status error';
+          status.textContent = 'Something went wrong. Try again.';
+        }
+
+        btn.disabled = false;
+        btn.textContent = originalText;
+      });
+    });
+
+    // ── Hero Stagger Animation ──
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.hero-anim').forEach(el => {
+        const delay = parseInt(el.style.getPropertyValue('--delay') || '0');
+        setTimeout(() => el.classList.add('visible'), delay + 100);
+      });
+    });
+
+    // ── Scroll Reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // ── Parallax Orbs on Scroll ──
+    const orbs = document.querySelectorAll('.orb');
+    let ticking = false;
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          orbs[0].style.transform = `translateY(${scrollY * 0.08}px)`;
+          orbs[1].style.transform = `translateY(${scrollY * -0.05}px)`;
+          orbs[2].style.transform = `translateY(${scrollY * 0.06}px)`;
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+  </script>
+
+</body>
+</html>
