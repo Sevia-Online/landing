@@ -1,0 +1,173 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+---
+
+<LegalLayout
+  title="Sevia — Privacy Policy"
+  description="Sevia Privacy Policy — How we collect, use, and protect your personal and financial data."
+  ogTitle="Sevia — Privacy Policy"
+  ogDescription="Privacy Policy for Sevia, a personal budgeting application by Apex Support LLC."
+>
+  <p class="legal-updated">Last updated: March 12, 2026</p>
+  <h1>Privacy Policy</h1>
+  <p class="legal-entity">Apex Support LLC &mdash; a Florida limited liability company</p>
+
+  <h2>1. Introduction</h2>
+  <p>Apex Support LLC ("we," "us," or "our") operates Sevia, a personal budgeting application. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our service. If you have questions or concerns, contact us at <a href="mailto:service@sevia.io">service@sevia.io</a>.</p>
+
+  <h2>2. Financial Data &amp; Plaid Integration</h2>
+  <p>We use Plaid Inc. ("Plaid") to connect your financial accounts. By linking your accounts, you acknowledge and agree that your information will be transmitted to Plaid and handled in accordance with the <a href="https://plaid.com/legal/#end-user-privacy-policy" target="_blank" rel="noopener noreferrer">Plaid End User Privacy Policy</a>.</p>
+  <p><strong>We do not store your bank login credentials.</strong> Authentication with your financial institution is handled entirely by Plaid. We receive only the financial data described in Section 3 below.</p>
+
+  <h2>3. Categories of Data Collected</h2>
+
+  <h3>Account Information</h3>
+  <ul>
+    <li>Name</li>
+    <li>Email address</li>
+    <li>Display name</li>
+  </ul>
+
+  <h3>Financial Data (via Plaid)</h3>
+  <ul>
+    <li>Account balances (current and available)</li>
+    <li>Transaction history (merchant, amount, date, category)</li>
+    <li>Account numbers and masks</li>
+    <li>Account types and subtypes</li>
+  </ul>
+
+  <h3>Authentication Data</h3>
+  <ul>
+    <li>Password (stored as a bcrypt hash only; we never store plaintext passwords)</li>
+    <li>HTTP-only authentication cookies</li>
+  </ul>
+
+  <h2>4. How We Use Your Data</h2>
+  <p>We use the data we collect exclusively to provide and improve our budgeting service:</p>
+  <ul>
+    <li><strong>Personal budgeting</strong> &mdash; envelope allocation, spending tracking, and balance management</li>
+    <li><strong>Transaction categorization</strong> &mdash; organizing transactions into user-defined categories</li>
+    <li><strong>Financial reporting</strong> &mdash; generating summaries, charts, and insights about your spending</li>
+    <li><strong>Account reconciliation</strong> &mdash; matching imported transactions with your connected accounts</li>
+  </ul>
+
+  <h2>5. Data Sharing &amp; Disclosure</h2>
+  <p>We <strong>do not sell</strong> your personal information. We <strong>do not rent</strong> your personal information. We <strong>do not share</strong> your personal information with marketers or advertising networks.</p>
+  <p>Your data is shared only with <strong>Plaid Inc.</strong>, which acts as a data intermediary to facilitate connectivity with your financial institutions. No other third parties receive your data.</p>
+
+  <h2>6. Data Retention</h2>
+  <ul>
+    <li><strong>Active accounts:</strong> Data is retained for as long as your account remains active.</li>
+    <li><strong>Soft-deleted records:</strong> Records that are soft-deleted are permanently purged after 30 days.</li>
+    <li><strong>Account deletion:</strong> When you delete your account, all associated data is permanently removed.</li>
+  </ul>
+
+  <h2>7. Security Measures</h2>
+  <p>We implement industry-standard security measures to protect your data:</p>
+  <ul>
+    <li><strong>Encryption at rest:</strong> AES-256-GCM encryption for stored data</li>
+    <li><strong>Encryption in transit:</strong> TLS 1.2 or higher for all data transfers</li>
+    <li><strong>Password hashing:</strong> bcrypt with appropriate cost factor</li>
+    <li><strong>Session management:</strong> HTTP-only cookies to prevent cross-site scripting attacks</li>
+  </ul>
+
+  <h2>8. Your California Privacy Rights (CCPA)</h2>
+  <p>If you are a California resident, the California Consumer Privacy Act (CCPA) provides you with specific rights regarding your personal information.</p>
+
+  <h3>Categories Collected in the Last 12 Months</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Category</th>
+        <th>Examples</th>
+        <th>Collected</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Identifiers</td>
+        <td>Name, email address, display name</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Financial information</td>
+        <td>Account balances, transactions, account numbers/masks</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Internet/network activity</td>
+        <td>Authentication cookies</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Geolocation data</td>
+        <td>N/A</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Biometric data</td>
+        <td>N/A</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Sensory data</td>
+        <td>N/A</td>
+        <td>No</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Do Not Sell or Share My Personal Information</h3>
+  <p>We do not sell or share your personal information with third parties for monetary or other valuable consideration. We have not sold or shared personal information in the preceding 12 months.</p>
+
+  <h3>Your CCPA Rights</h3>
+  <ul>
+    <li><strong>Right to know:</strong> You may request details about the categories and specific pieces of personal information we have collected about you.</li>
+    <li><strong>Right to delete:</strong> You may request deletion of your personal information, subject to certain exceptions.</li>
+    <li><strong>Right to opt-out:</strong> You have the right to opt out of the sale or sharing of your personal information. As stated above, we do not sell or share your data.</li>
+    <li><strong>Right to non-discrimination:</strong> We will not discriminate against you for exercising any of your CCPA rights.</li>
+  </ul>
+
+  <h3>How to Exercise Your CCPA Rights</h3>
+  <p>You may exercise your rights through the <strong>Data &amp; Privacy</strong> settings page within the application, or by emailing <a href="mailto:service@sevia.io">service@sevia.io</a>. We will verify your identity before processing any request.</p>
+
+  <h2>9. Gramm-Leach-Bliley Act (GLBA) Notice</h2>
+  <p>Because Sevia handles nonpublic personal financial information, we maintain safeguards in compliance with the Gramm-Leach-Bliley Act:</p>
+  <ul>
+    <li><strong>Administrative safeguards:</strong> Access to customer financial data is restricted to authorized personnel only. We conduct regular reviews of our data handling practices and maintain written security policies.</li>
+    <li><strong>Technical safeguards:</strong> AES-256-GCM encryption at rest, TLS 1.2+ encryption in transit, bcrypt password hashing, HTTP-only session cookies, and regular security assessments of our infrastructure.</li>
+    <li><strong>Physical safeguards:</strong> Our infrastructure is hosted with cloud providers that maintain SOC 2 compliance, physical access controls, and environmental protections for their data centers.</li>
+  </ul>
+
+  <h2>10. Your Rights</h2>
+  <p>You have the following rights regarding your data:</p>
+  <ul>
+    <li><strong>Access your data:</strong> View all personal and financial data we hold about you.</li>
+    <li><strong>Export your data:</strong> Download a copy of your data in JSON format.</li>
+    <li><strong>Delete your account:</strong> Permanently remove your account and all associated data.</li>
+    <li><strong>Disconnect bank connections:</strong> Remove linked financial accounts at any time.</li>
+    <li><strong>Revoke Plaid access:</strong> Revoke Plaid's access to your financial institution data.</li>
+  </ul>
+
+  <h3>How to Exercise Your Rights</h3>
+  <p>You can exercise any of these rights through the <strong>Data &amp; Privacy</strong> settings page in the application, or by contacting us at <a href="mailto:service@sevia.io">service@sevia.io</a>.</p>
+
+  <h2>11. Cookies</h2>
+  <p>Sevia uses <strong>HTTP-only authentication cookies</strong> solely to maintain your logged-in session. These cookies are essential for the service to function and cannot be used to track you across other websites.</p>
+  <p>We <strong>do not use</strong> tracking cookies, advertising cookies, or third-party analytics cookies.</p>
+
+  <h2>12. Children's Privacy</h2>
+  <p>Sevia is not directed to children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe we have inadvertently collected information from a child under 13, please contact us at <a href="mailto:service@sevia.io">service@sevia.io</a> and we will promptly delete that information, in compliance with the Children's Online Privacy Protection Act (COPPA).</p>
+
+  <h2>13. Changes to This Policy</h2>
+  <p>We may update this Privacy Policy from time to time. When we make material changes, we will notify you via email or through an in-app notification. The "Last updated" date at the top of this page reflects the most recent revision. Your continued use of the service after any changes constitutes acceptance of the updated policy.</p>
+
+  <h2>14. Contact Us</h2>
+  <p>If you have questions about this Privacy Policy or wish to exercise your data rights, contact us at:</p>
+  <p>
+    <strong>Apex Support LLC</strong><br />
+    Email: <a href="mailto:service@sevia.io">service@sevia.io</a>
+  </p>
+
+  <p style="margin-top: 2rem; font-size: 0.85rem; color: var(--text-dim);">Effective date: March 12, 2026</p>
+</LegalLayout>

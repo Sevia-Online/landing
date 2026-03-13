@@ -1,0 +1,20 @@
+---
+interface Props {
+  buttonText: string;
+  variant?: 'hero' | 'cta';
+}
+
+const { buttonText, variant = 'hero' } = Astro.props;
+const formClass = variant === 'cta' ? 'cta-form' : 'input-group';
+---
+
+<form class={formClass} name="Sevia Waitlist" data-waitlist>
+  <input type="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address" />
+  <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <button type="submit" class="btn btn-primary">{buttonText}</button>
+</form>
+<div class="form-status" data-form-status></div>
+
+<script>
+  import '../scripts/waitlist';
+</script>

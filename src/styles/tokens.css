@@ -1,0 +1,16 @@
+:root {
+  --primary: oklch(0.373 0.175 264.1);
+  --primary-light: oklch(0.55 0.18 264.1);
+  --primary-glow: oklch(0.55 0.18 264.1 / 0.3);
+  --bg: oklch(0.16 0.01 264);
+  --surface: oklch(0.22 0.02 264 / 0.4);
+  --surface-border: oklch(0.35 0.03 264 / 0.3);
+  --text: oklch(0.95 0 0);
+  --text-muted: oklch(0.65 0 0);
+  --text-dim: oklch(0.45 0 0);
+  --positive: oklch(0.745 0.158 151.563);
+  --warning: oklch(0.768 0.189 70.08);
+  --negative: oklch(0.626 0.206 29.068);
+  --radius: 1rem;
+  --radius-sm: 0.5rem;
+}

@@ -1,0 +1,18 @@
+@media (max-width: 639px) {
+  .legal-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .legal h1 {
+    font-size: 1.6rem;
+  }
+
+  .legal h2 {
+    font-size: 1.15rem;
+  }
+
+  .legal table {
+    display: block;
+    overflow-x: auto;
+  }
+}

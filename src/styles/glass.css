@@ -1,0 +1,13 @@
+.glass {
+  background: var(--surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+}
+
+@supports not (backdrop-filter: blur(20px)) {
+  .glass {
+    background: oklch(0.22 0.02 264 / 0.85);
+  }
+}

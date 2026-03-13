@@ -1,0 +1,138 @@
+---
+interface Props {
+  tilted?: boolean;
+}
+
+const { tilted = false } = Astro.props;
+---
+
+<div class:list={['mockup-wrapper', { tilted }]}>
+  <div class="mockup">
+    <div class="mockup-chrome">
+      <div class="chrome-dots">
+        <span class="dot-red"></span>
+        <span class="dot-yellow"></span>
+        <span class="dot-green"></span>
+      </div>
+      <div class="chrome-url">app.sevia.io/budget</div>
+    </div>
+    <div class="mockup-body">
+      <div class="mockup-sidebar">
+        <div class="sidebar-logo">
+          <img class="sidebar-logo-icon" src="/android-chrome-192x192.png" alt="Sevia" width="24" height="24" />
+          <span class="sidebar-logo-text">Sevia</span>
+        </div>
+        <div class="sidebar-nav">
+          <div class="sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+            Dashboard
+          </div>
+          <div class="sidebar-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            Budget
+          </div>
+          <div class="sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+            Transactions
+          </div>
+          <div class="sidebar-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            Reports
+          </div>
+        </div>
+      </div>
+      <div class="mockup-main">
+        <div class="mockup-header">
+          <span class="mockup-title">Budget</span>
+          <span class="mockup-month">Mar 2026</span>
+        </div>
+        <div class="budget-table">
+          <!-- Housing -->
+          <div class="budget-category">
+            <div class="category-header">
+              <span class="cat-name">Housing</span>
+              <span class="cat-amount">$1,850.00</span>
+            </div>
+            <div class="envelope-row">
+              <span class="env-name">Rent</span>
+              <span class="env-assigned">$1,400</span>
+              <span class="env-spent">$1,400</span>
+              <span class="env-available ok">$0.00</span>
+              <div class="env-bar"><div class="env-bar-fill green" style="width: 100%"></div></div>
+            </div>
+            <div class="envelope-row">
+              <span class="env-name">Utilities</span>
+              <span class="env-assigned">$250</span>
+              <span class="env-spent">$187</span>
+              <span class="env-available ok">$63.00</span>
+              <div class="env-bar"><div class="env-bar-fill green" style="width: 75%"></div></div>
+            </div>
+            <div class="envelope-row">
+              <span class="env-name">Internet</span>
+              <span class="env-assigned">$200</span>
+              <span class="env-spent">$89</span>
+              <span class="env-available ok">$111.00</span>
+              <div class="env-bar"><div class="env-bar-fill green" style="width: 45%"></div></div>
+            </div>
+          </div>
+          <!-- Living -->
+          <div class="budget-category">
+            <div class="category-header">
+              <span class="cat-name">Living</span>
+              <span class="cat-amount">$920.00</span>
+            </div>
+            <div class="envelope-row">
+              <span class="env-name">Groceries</span>
+              <span class="env-assigned">$500</span>
+              <span class="env-spent">$423</span>
+              <span class="env-available ok">$77.00</span>
+              <div class="env-bar"><div class="env-bar-fill green" style="width: 85%"></div></div>
+            </div>
+            <div class="envelope-row">
+              <span class="env-name">Dining Out</span>
+              <span class="env-assigned">$200</span>
+              <span class="env-spent">$218</span>
+              <span class="env-available over">-$18.00</span>
+              <div class="env-bar"><div class="env-bar-fill red" style="width: 100%"></div></div>
+            </div>
+            <div class="envelope-row">
+              <span class="env-name">Transport</span>
+              <span class="env-assigned">$220</span>
+              <span class="env-spent">$156</span>
+              <span class="env-available ok">$64.00</span>
+              <div class="env-bar"><div class="env-bar-fill green" style="width: 71%"></div></div>
+            </div>
+          </div>
+          <!-- Savings -->
+          <div class="budget-category">
+            <div class="category-header">
+              <span class="cat-name">Savings</span>
+              <span class="cat-amount">$750.00</span>
+            </div>
+            <div class="goal-row">
+              <svg class="goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span class="goal-name">Emergency Fund</span>
+              <span class="goal-target">$10,000</span>
+              <span class="goal-saved">$7,250</span>
+              <div class="goal-bar"><div class="goal-bar-fill" style="width: 72.5%"></div></div>
+            </div>
+            <div class="goal-row">
+              <svg class="goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span class="goal-name">Vacation</span>
+              <span class="goal-target">$3,000</span>
+              <span class="goal-saved">$1,200</span>
+              <div class="goal-bar"><div class="goal-bar-fill" style="width: 40%"></div></div>
+            </div>
+            <div class="goal-row">
+              <svg class="goal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+              <span class="goal-name">New Laptop</span>
+              <span class="goal-target">$2,000</span>
+              <span class="goal-saved">$1,750</span>
+              <div class="goal-bar"><div class="goal-bar-fill" style="width: 87.5%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

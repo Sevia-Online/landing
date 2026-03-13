@@ -1,0 +1,99 @@
+@media (min-width: 480px) {
+  .features-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 479px) {
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group .btn {
+    width: 100%;
+  }
+
+  .cta-form {
+    flex-direction: column;
+  }
+
+  .cta-form .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .steps {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .step {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    padding: 1.5rem;
+  }
+
+  .step-connector {
+    display: block;
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--text-dim);
+    margin-top: -1rem;
+  }
+
+  .step-connector svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .mockup-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mockup-sidebar {
+    display: none;
+  }
+
+  .mockup-wrapper.tilted .mockup {
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  section {
+    padding: 3.5rem 0;
+  }
+
+  .hero {
+    min-height: auto;
+    padding-top: 5.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .env-bar, .goal-bar {
+    display: none;
+  }
+}

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/nav.css';
+import '../styles/buttons.css';
+import '../styles/section-headers.css';
+import '../styles/hero.css';
+import '../styles/mockup.css';
+import '../styles/features.css';
+import '../styles/steps.css';
+import '../styles/preview.css';
+import '../styles/cta.css';
+import '../styles/footer.css';
+import '../styles/forms.css';
+import '../styles/responsive.css';
+
+import Nav from '../components/Nav.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import HowItWorksSection from '../components/HowItWorksSection.astro';
+import PreviewSection from '../components/PreviewSection.astro';
+import CtaSection from '../components/CtaSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout
+  title="Sevia — Give Every Dollar a Purpose"
+  description="Sevia — Envelope budgeting that gives every dollar a purpose. Join the waitlist for a smarter way to manage your money."
+  ogTitle="Sevia — Give Every Dollar a Purpose"
+  ogDescription="Envelope budgeting that gives every dollar a purpose. Join the waitlist."
+>
+  <Nav />
+  <HeroSection />
+  <FeaturesSection />
+  <HowItWorksSection />
+  <PreviewSection />
+  <CtaSection />
+  <Footer />
+</BaseLayout>
+
+<script>
+  import '../scripts/scroll-reveal';
+</script>

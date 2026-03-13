@@ -1,0 +1,10 @@
+.preview-section {
+  background: oklch(0.13 0.008 264);
+  border-top: 1px solid oklch(0.22 0.02 264 / 0.5);
+  border-bottom: 1px solid oklch(0.22 0.02 264 / 0.5);
+}
+
+.preview-mockup {
+  max-width: 900px;
+  margin: 0 auto;
+}

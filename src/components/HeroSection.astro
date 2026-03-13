@@ -1,0 +1,45 @@
+---
+import WaitlistForm from './WaitlistForm.astro';
+import DashboardMockup from './DashboardMockup.astro';
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-anim" style="--delay: 0">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Coming Soon
+          </div>
+        </div>
+        <h1 class="hero-anim" style="--delay: 100">
+          <span class="gradient-text">Give every dollar<br>a purpose.</span>
+        </h1>
+        <p class="hero-description hero-anim" style="--delay: 200">
+          Envelope budgeting that actually works. Track spending, hit savings goals, and take control of your money — all in one place.
+        </p>
+        <div class="hero-anim" style="--delay: 300">
+          <WaitlistForm buttonText="Get Early Access" variant="hero" />
+        </div>
+        <p class="hero-note hero-anim" style="--delay: 350">Free during beta. No spam, ever.</p>
+        <div class="hero-social-proof hero-anim" style="--delay: 400">
+          <div class="avatar-stack">
+            <span class="a1">JM</span>
+            <span class="a2">AK</span>
+            <span class="a3">RL</span>
+          </div>
+          <span class="social-proof-text">Join <strong>others</strong> on the waitlist</span>
+        </div>
+      </div>
+
+      <div class="hero-anim" style="--delay: 500">
+        <DashboardMockup tilted={true} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero-animation';
+</script>
