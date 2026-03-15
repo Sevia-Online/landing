@@ -1,0 +1,35 @@
+---
+/**
+ * Anti-scrape email link.
+ * HTML: char-code encoded in data attribute, CSS bidi-override fallback for no-JS.
+ * JS: decodes and replaces with a real mailto: link on load.
+ */
+const email = 'service@sevia.io';
+const encoded = Array.from(email).map((c) => c.charCodeAt(0)).join(',');
+const reversed = email.split('').reverse().join('');
+---
+
+<span class="email-protect" data-e={encoded} aria-label="Email address">
+  <span class="email-rtl">{reversed}</span>
+</span>
+
+<style>
+  .email-rtl {
+    direction: rtl;
+    unicode-bidi: bidi-override;
+    cursor: text;
+    color: inherit;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.email-protect').forEach((el) => {
+    const encoded = el.dataset.e;
+    if (!encoded) return;
+    const addr = encoded.split(',').map((c) => String.fromCharCode(Number(c))).join('');
+    const link = document.createElement('a');
+    link.href = `mailto:${addr}`;
+    link.textContent = addr;
+    el.replaceWith(link);
+  });
+</script>

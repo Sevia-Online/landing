@@ -1,11 +1,13 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
 ---
 
 <nav class="nav">
   <div class="container">
     <div class="nav-inner glass">
       <a href="/" class="nav-brand">
-        <img class="nav-logo" src="/android-chrome-192x192.png" alt="Sevia" width="36" height="36" />
+        <Image class="nav-logo" src={logo} alt="Sevia" width={36} height={36} />
         <span class="nav-title">Sevia</span>
       </a>
       <a href="#waitlist" class="btn btn-primary btn-sm">Join Waitlist</a>

@@ -1,6 +1,3 @@
-const FORMSPREE_URL =
-  import.meta.env.PUBLIC_FORMSPREE_URL || 'https://formspree.io/f/maqpywew';
-
 document.querySelectorAll<HTMLFormElement>('[data-waitlist]').forEach((form) => {
   const status = form.nextElementSibling as HTMLElement;
 
@@ -17,10 +14,10 @@ document.querySelectorAll<HTMLFormElement>('[data-waitlist]').forEach((form) => 
     btn.disabled = true;
 
     try {
-      const res = await fetch(FORMSPREE_URL, {
+      const res = await fetch('/api/waitlist', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, _subject: 'New Sevia waitlist signup' }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
       });
 
       if (res.ok) {

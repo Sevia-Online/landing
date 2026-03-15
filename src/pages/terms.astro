@@ -1,5 +1,6 @@
 ---
 import LegalLayout from '../layouts/LegalLayout.astro';
+import Email from '../components/Email.astro';
 ---
 
 <LegalLayout
@@ -12,7 +13,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <p class="legal-meta">Last updated: March 12, 2026</p>
 
   <h2>1. Acceptance of Terms</h2>
-  <p>By creating an account or using Sevia ("the Service"), you agree to be bound by these Terms of Service and our <a href="/privacy.html">Privacy Policy</a>. If you do not agree to these terms, you may not use the Service.</p>
+  <p>By creating an account or using Sevia ("the Service"), you agree to be bound by these Terms of Service and our <a href="/privacy/">Privacy Policy</a>. If you do not agree to these terms, you may not use the Service.</p>
 
   <h2>2. Eligibility</h2>
   <p>You must be at least 18 years of age and a resident of the United States to use Sevia. By registering, you represent and warrant that you meet these eligibility requirements.</p>
@@ -35,7 +36,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
   <p>We are not responsible for the availability, accuracy, or security practices of any third-party service. Your use of third-party services is at your own risk and subject to their respective terms.</p>
 
   <h2>6. Data Handling</h2>
-  <p>Our collection, use, and protection of your personal information is governed by our <a href="/privacy.html">Privacy Policy</a>, which is incorporated into these Terms by reference.</p>
+  <p>Our collection, use, and protection of your personal information is governed by our <a href="/privacy/">Privacy Policy</a>, which is incorporated into these Terms by reference.</p>
   <p>By using the Service, you grant Apex Support LLC a limited, non-exclusive license to process, store, and display your financial data solely for the purpose of providing and improving the Service's functionality. We do not sell your data.</p>
 
   <h2>7. Acceptable Use</h2>
@@ -55,7 +56,7 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 
   <h2>9. Account Termination</h2>
   <h3>Termination by You</h3>
-  <p>You may delete your account at any time through the Data &amp; Privacy section in your account settings. Upon deletion, your data will be permanently removed in accordance with our <a href="/privacy.html">Privacy Policy</a>.</p>
+  <p>You may delete your account at any time through the Data &amp; Privacy section in your account settings. Upon deletion, your data will be permanently removed in accordance with our <a href="/privacy/">Privacy Policy</a>.</p>
   <h3>Termination by Us</h3>
   <p>We reserve the right to suspend or terminate your account if you violate these Terms. Where practicable, we will provide reasonable notice and an opportunity to remedy the violation before termination. In cases of severe or repeated violations, we may terminate access immediately.</p>
 
@@ -80,6 +81,6 @@ import LegalLayout from '../layouts/LegalLayout.astro';
 
   <h2>16. Contact</h2>
   <p>If you have questions about these Terms of Service, you can reach us at:</p>
-  <p><a href="mailto:service@sevia.io">service@sevia.io</a></p>
+  <p><Email /></p>
   <p style="margin-top: 1.5rem; color: var(--text-dim); font-size: 0.85rem;"><strong>Effective date:</strong> March 12, 2026</p>
 </LegalLayout>

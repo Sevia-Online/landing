@@ -227,3 +227,26 @@
   border-radius: 2px;
   background: linear-gradient(90deg, var(--primary), var(--primary-light));
 }
+
+@media (min-width: 1024px) {
+  .mockup-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 1023px) {
+  .mockup-sidebar {
+    display: none;
+  }
+
+  .mockup-wrapper.tilted .mockup {
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .env-bar, .goal-bar {
+    display: none;
+  }
+}

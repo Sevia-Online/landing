@@ -54,3 +54,10 @@
   font-size: 0.8rem;
   color: var(--text-dim);
 }
+
+@media (min-width: 768px) {
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}

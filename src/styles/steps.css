@@ -40,3 +40,31 @@
 .step-connector {
   display: none;
 }
+
+@media (min-width: 768px) {
+  .steps {
+    flex-direction: row;
+    gap: 0;
+  }
+
+  .step {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    padding: 1.5rem;
+  }
+
+  .step-connector {
+    display: block;
+    flex-shrink: 0;
+    align-self: center;
+    color: var(--text-dim);
+    margin-top: -1rem;
+  }
+
+  .step-connector svg {
+    width: 24px;
+    height: 24px;
+  }
+}
